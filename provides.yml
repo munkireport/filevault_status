@@ -1,4 +1,3 @@
-icon: fa-lock
 client_tabs:
   filevault-status-tab:
     view: filevault_status_tab
