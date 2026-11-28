@@ -1,8 +1,9 @@
 type: button
 widget_id: filevault_institutional_recovery_key-widget
-api_url: /module/filevault_status/get_institutional_recovery_key
+api_url: /module/filevault_status/get_list/has_institutional_recovery_key
 i18n_title: filevault_status.has_institutional_recovery_key
-icon: fa-university
+i18n_tooltip: filevault_status.tooltips.institutional_recovery_key
+icon: fa-building
 listing_link: /show/listing/filevault_status/filevault_status
 buttons:
   - label: "no"
