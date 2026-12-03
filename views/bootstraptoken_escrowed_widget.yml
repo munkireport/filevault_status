@@ -1,8 +1,9 @@
 type: button
 widget_id: filevault_bootstraptoken_escrowed-widget
-api_url: /module/filevault_status/get_bootstraptoken_escrowed
+api_url: /module/filevault_status/get_list/bootstraptoken_escrowed
 i18n_title: filevault_status.bootstraptoken_escrowed
-icon: fa-bookmark
+i18n_tooltip: filevault_status.tooltips.bootstraptoken_escrowed
+icon: fa-shield
 listing_link: /show/listing/filevault_status/filevault_status
 buttons:
   - label: "no"

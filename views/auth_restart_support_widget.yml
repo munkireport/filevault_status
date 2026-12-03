@@ -1,9 +1,10 @@
 type: button
 widget_id: filevault_auth_restart_support-widget
-api_url: /module/filevault_status/get_auth_restart_support
+api_url: /module/filevault_status/get_list/auth_restart_support
 i18n_title: filevault_status.auth_restart_support
 icon: fa-arrow-circle-right
 listing_link: /show/listing/filevault_status/filevault_status
+i18n_tooltip: filevault_status.tooltips.auth_restart
 buttons:
   - label: "no"
     i18n_label: no

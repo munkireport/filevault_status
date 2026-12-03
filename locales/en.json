@@ -34,11 +34,21 @@
     "crypto_users_short": "SecureToken",
     "has_institutional_recovery_key_short": "Has IRK",
     "has_personal_recovery_key_short": "Has PRK",
-    "fv_progress_status_short": "Type",
     "fv_progress_status_short": "Progress",
     "filevault_report": "FileVault Report",
     "filevault_info": "FileVault",
     "auth_restart_support_short": "Auth Restart",
     "bootstraptoken_supported": "BootstrapToken Supported",
-    "bootstraptoken_escrowed": "BootstrapToken Escrowed"
+    "bootstraptoken_escrowed": "BootstrapToken Escrowed",
+    "tooltips": {
+        "filevault_status": "Whether FileVault disk encryption is on, off, or converting.",
+        "filevault_users": "Accounts allowed to unlock FileVault at startup.",
+        "crypto_users": "Accounts that hold a Secure Token on this Mac.",
+        "auth_restart": "Whether AuthRestart can unlock FileVault without a password prompt.",
+        "institutional_recovery_key": "Whether an institutional recovery key is present.",
+        "personal_recovery_key": "Whether a personal recovery key is present.",
+        "bootstraptoken_supported": "Whether Bootstrap Token is supported on this Mac.",
+        "bootstraptoken_escrowed": "Whether a Bootstrap Token has been escrowed to MDM.",
+        "conversion_state": "FileVault conversion or decryption progress across clients."
+    }
 }

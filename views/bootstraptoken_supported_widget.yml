@@ -1,8 +1,9 @@
 type: button
 widget_id: filevault_bootstraptoken_supported-widget
-api_url: /module/filevault_status/get_bootstraptoken_supported
+api_url: /module/filevault_status/get_list/bootstraptoken_supported
 i18n_title: filevault_status.bootstraptoken_supported
-icon: fa-ticket
+i18n_tooltip: filevault_status.tooltips.bootstraptoken_supported
+icon: fa-key
 listing_link: /show/listing/filevault_status/filevault_status
 buttons:
   - label: "no"

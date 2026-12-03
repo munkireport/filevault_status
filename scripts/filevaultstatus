@@ -11,7 +11,6 @@ sys.path.insert(0, '/usr/local/munkireport')
 
 from munkilib import FoundationPlist
 
-
 def get_crypto_users():
     
     command = ['/usr/sbin/diskutil', 'apfs', 'listcryptousers', '/', '-plist']
@@ -279,10 +278,8 @@ def _DictFromSubprocess(command, stdin=None):
                                              (command, stderr))
     else:
         try:
-            try:
-               return plistlib.readPlistFromString(stdout)
-            except AttributeError as e:
-                return plistlib.loads(stdout)
+
+            return plistlib.loads(stdout)
         except xml.parsers.expat.ExpatError:
             raise Exception("Error creating plist from output: %s" % stdout)
 
@@ -334,13 +331,11 @@ def main():
         result = merge_two_dicts(result, get_bootstraptoken_status())
         
     # Write FileVault results to cache
+
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cachedir, 'filevault_status.plist')
-    try:
-        plistlib.writePlist(result, output_plist)
-    except:
-        with open(output_plist, 'wb') as fp:
-            plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
+    with open(output_plist, 'wb') as fp:
+        plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
 
 if __name__ == "__main__":
     main()
