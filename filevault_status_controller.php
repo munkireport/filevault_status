@@ -34,12 +34,7 @@ class Filevault_status_controller extends Module_controller
     **/
     public function get_filevault_status()
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized']);
-            return;
-        }
-  
-        $queryobj = new Filevault_status_model();
+$queryobj = new Filevault_status_model();
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `filevault_status` = 1 AND `filevault_status` <> '' THEN 1 END) AS 'On',
                         COUNT(CASE WHEN `filevault_status` = 0 AND `filevault_status` <> '' THEN 1 END) AS 'Off',
@@ -59,12 +54,7 @@ class Filevault_status_controller extends Module_controller
     **/
     public function get_auth_restart_support()
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized']);
-            return;
-        }
-  
-        $queryobj = new Filevault_status_model();
+$queryobj = new Filevault_status_model();
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `auth_restart_support` = 1 THEN 1 END) AS 'yes',
                         COUNT(CASE WHEN `auth_restart_support` = 0 THEN 1 END) AS 'no',
@@ -84,12 +74,7 @@ class Filevault_status_controller extends Module_controller
     **/
     public function get_institutional_recovery_key()
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized']);
-            return;
-        }
-  
-        $queryobj = new Filevault_status_model();
+$queryobj = new Filevault_status_model();
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `has_institutional_recovery_key` = 1 THEN 1 END) AS 'yes',
                         COUNT(CASE WHEN `has_institutional_recovery_key` = 0 THEN 1 END) AS 'no',
@@ -109,12 +94,7 @@ class Filevault_status_controller extends Module_controller
     **/
     public function get_personal_recovery_key()
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized']);
-            return;
-        }
-  
-        $queryobj = new Filevault_status_model();
+$queryobj = new Filevault_status_model();
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `has_personal_recovery_key` = 1 THEN 1 END) AS 'yes',
                         COUNT(CASE WHEN `has_personal_recovery_key` = 0 THEN 1 END) AS 'no',
@@ -134,12 +114,7 @@ class Filevault_status_controller extends Module_controller
     **/
     public function get_conversion_state()
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized']);
-            return;
-        }
-  
-        $queryobj = new Filevault_status_model();
+$queryobj = new Filevault_status_model();
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `fv_progress_status` = '%Encryption%' THEN 1 END) AS 'encrypting',
                         COUNT(CASE WHEN `fv_progress_status` = '%Decryption%' THEN 1 END) AS 'decrypting',
@@ -158,12 +133,7 @@ class Filevault_status_controller extends Module_controller
      **/
     public function get_data($serial_number = '')
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized'], 403);
-            return;
-        }
-
-        // Sanitize input
+// Sanitize input
         $serial_number = preg_replace("/[^A-Za-z0-9_\-]+/", '', $serial_number);
         
         // Additional validation: length limit and empty check
@@ -194,12 +164,7 @@ class Filevault_status_controller extends Module_controller
      **/
     public function get_status_data($serial_number = '')
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized'], 403);
-            return;
-        }
-
-        // Sanitize input
+// Sanitize input
         $serial_number = preg_replace("/[^A-Za-z0-9_\-]+/", '', $serial_number);
         
         // Additional validation: length limit and empty check
@@ -226,12 +191,7 @@ class Filevault_status_controller extends Module_controller
     **/
     public function get_bootstraptoken_supported()
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized']);
-            return;
-        }
-  
-        $queryobj = new Filevault_status_model();
+$queryobj = new Filevault_status_model();
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `bootstraptoken_supported` = 1 THEN 1 END) AS 'yes',
                         COUNT(CASE WHEN `bootstraptoken_supported` = 0 THEN 1 END) AS 'no',
@@ -251,12 +211,7 @@ class Filevault_status_controller extends Module_controller
     **/
     public function get_bootstraptoken_escrowed()
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized']);
-            return;
-        }
-  
-        $queryobj = new Filevault_status_model();
+$queryobj = new Filevault_status_model();
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `bootstraptoken_escrowed` = 1 THEN 1 END) AS 'yes',
                         COUNT(CASE WHEN `bootstraptoken_escrowed` = 0 THEN 1 END) AS 'no',
@@ -276,12 +231,7 @@ class Filevault_status_controller extends Module_controller
      **/
     public function get_list($column = '')
     {
-        if (! $this->authorized()) {
-            jsonView(['error' => 'Not authorized'], 403);
-            return;
-        }
-
-        // Sanitize input
+// Sanitize input
         $column = preg_replace("/[^A-Za-z0-9_\-]+/", '', $column);
         
         // Additional validation: length limit
